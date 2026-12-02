@@ -1,0 +1,47 @@
+[project]
+name = "data"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+
+dependencies = [
+    "ipykernel>=6.0",
+    "jupyter",
+    "matplotlib",
+
+    "mlflow>=2.9,<3.0",
+
+    # Keep these compatible
+    "numpy<2.0",
+    "pandas<2.1",
+    "scikit-learn<1.4",
+
+    "protobuf>=4.21,<5",
+
+    # distutils issues → newer setuptools is fine now
+    "setuptools>=68",
+
+    "xgboost",
+    "optuna" , 
+    "seaborn" , 
+    "imblearn",
+    "torch>=2.1,<2.4",
+    "umap-learn==0.5.5" , 
+    "statsmodels",
+    
+]
+
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu121" },
+]
+torchvision = [
+    { index = "pytorch-cu121" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
